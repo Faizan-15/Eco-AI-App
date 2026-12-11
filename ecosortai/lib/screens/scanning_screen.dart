@@ -1,24 +1,151 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'result_screen.dart';
 
-class ScanningScreen extends StatelessWidget {
+class ScanningScreen extends StatefulWidget {
   const ScanningScreen({super.key});
+
+  @override
+  State<ScanningScreen> createState() => _ScanningScreenState();
+}
+
+class _ScanningScreenState extends State<ScanningScreen> {
+  final ImagePicker _imagePicker = ImagePicker();
+
+  XFile? _selectedImage;
+
+  Future<void> _pickImage(ImageSource source) async {
+    final XFile? image = await _imagePicker.pickImage(
+      source: source,
+      imageQuality: 85,
+      maxWidth: 1200,
+    );
+
+    if (image == null) {
+      return;
+    }
+
+    setState(() {
+      _selectedImage = image;
+    });
+  }
+
+  void _classifyWaste() {
+    if (_selectedImage == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please capture or select an image first.'),
+        ),
+      );
+      return;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ResultScreen(
+          imageFile: File(_selectedImage!.path),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Scan Waste")),
-      body: const Center(
+      appBar: AppBar(
+        title: const Text('Scan Waste'),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.camera_alt, size: 100, color: Colors.green),
-
-            SizedBox(height: 20),
-
-            Text(
-              "Camera Integration Coming Soon",
-              style: TextStyle(fontSize: 18),
+            Container(
+              width: double.infinity,
+              height: 300,
+              decoration: BoxDecoration(
+                color: Colors.green.shade50,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: Colors.green.shade200,
+                  width: 2,
+                ),
+              ),
+              child: _selectedImage == null
+                  ? const Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.image_search,
+                    size: 90,
+                    color: Colors.green,
+                  ),
+                  SizedBox(height: 12),
+                  Text(
+                    'No waste image selected',
+                    style: TextStyle(fontSize: 17),
+                  ),
+                ],
+              )
+                  : ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: Image.file(
+                  File(_selectedImage!.path),
+                  fit: BoxFit.cover,
+                ),
+              ),
             ),
+
+            const SizedBox(height: 25),
+
+            Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: () => _pickImage(ImageSource.camera),
+                    icon: const Icon(Icons.camera_alt),
+                    label: const Text('Camera'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => _pickImage(ImageSource.gallery),
+                    icon: const Icon(Icons.photo_library),
+                    label: const Text('Gallery'),
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 18),
+
+            SizedBox(
+              width: double.infinity,
+              height: 52,
+              child: ElevatedButton.icon(
+                onPressed: _classifyWaste,
+                icon: const Icon(Icons.auto_awesome),
+                label: const Text(
+                  'Classify Waste',
+                  style: TextStyle(fontSize: 16),
+                ),
+              ),
+            ),
+
+            if (_selectedImage != null) ...[
+              const SizedBox(height: 12),
+              TextButton.icon(
+                onPressed: () {
+                  setState(() {
+                    _selectedImage = null;
+                  });
+                },
+                icon: const Icon(Icons.delete_outline),
+                label: const Text('Remove Image'),
+              ),
+            ],
           ],
         ),
       ),
