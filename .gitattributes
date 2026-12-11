@@ -1,6 +1,6 @@
-**/android/** linguist-vendored
-**/ios/** linguist-vendored
-**/linux/** linguist-vendored
-**/macos/** linguist-vendored
-**/web/** linguist-vendored
-**/windows/** linguist-vendored
+ecosortai/android/** linguist-vendored
+ecosortai/ios/** linguist-vendored
+ecosortai/linux/** linguist-vendored
+ecosortai/macos/** linguist-vendored
+ecosortai/web/** linguist-vendored
+ecosortai/windows/** linguist-vendored
