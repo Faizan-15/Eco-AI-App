@@ -1,6 +1,6 @@
-ecosortai/android/** linguist-vendored
-ecosortai/ios/** linguist-vendored
-ecosortai/linux/** linguist-vendored
-ecosortai/macos/** linguist-vendored
-ecosortai/web/** linguist-vendored
-ecosortai/windows/** linguist-vendored
+ecosortai/android/** linguist-vendored linguist-detectable=false
+ecosortai/ios/** linguist-vendored linguist-detectable=false
+ecosortai/linux/** linguist-vendored linguist-detectable=false
+ecosortai/macos/** linguist-vendored linguist-detectable=false
+ecosortai/web/** linguist-vendored linguist-detectable=false
+ecosortai/windows/** linguist-vendored linguist-detectable=false
