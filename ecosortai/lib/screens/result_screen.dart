@@ -4,18 +4,18 @@ import 'package:flutter/material.dart';
 
 class ResultScreen extends StatelessWidget {
   final File imageFile;
+  final String category;
+  final double confidence;
 
   const ResultScreen({
     super.key,
     required this.imageFile,
+    required this.category,
+    required this.confidence,
   });
 
   @override
   Widget build(BuildContext context) {
-    // Temporary values until the TensorFlow Lite model is connected.
-    const String category = 'Plastic';
-    const double confidence = 0.89;
-
     return Scaffold(
       backgroundColor: const Color(0xFFF4F8F4),
       appBar: AppBar(
@@ -41,7 +41,7 @@ class ResultScreen extends StatelessWidget {
 
             Card(
               color: Colors.green.shade50,
-              child: const Padding(
+              child: Padding(
                 padding: EdgeInsets.all(18),
                 child: Column(
                   children: [
@@ -52,7 +52,7 @@ class ResultScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 10),
                     Text(
-                      'Plastic',
+                      category.toUpperCase(),
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
@@ -60,7 +60,7 @@ class ResultScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 6),
                     Text(
-                      'Confidence: 89%',
+                      'Confidence: ${(confidence * 100).toStringAsFixed(1)}%',
                       style: TextStyle(fontSize: 17),
                     ),
                   ],

@@ -1,7 +1,10 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+
 import 'result_screen.dart';
+import '../services/classification_service.dart';
 
 class ScanningScreen extends StatefulWidget {
   const ScanningScreen({super.key});
@@ -11,9 +14,51 @@ class ScanningScreen extends StatefulWidget {
 }
 
 class _ScanningScreenState extends State<ScanningScreen> {
-  final ImagePicker _imagePicker = ImagePicker();
+  final ClassificationService _classifier = ClassificationService();
+
+  bool _isClassifying = false;
 
   XFile? _selectedImage;
+
+  Future<void> _classifyWaste() async {
+    if (_selectedImage == null || _isClassifying) return;
+
+    setState(() {
+      _isClassifying = true;
+    });
+
+    try {
+      final result = await _classifier.classifyImage(
+        File(_selectedImage!.path),
+      );
+
+      if (!mounted) return;
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => ResultScreen(
+            imageFile: File(_selectedImage!.path),
+            category: result.category,
+            confidence: result.confidence,
+          ),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Classification failed: $e')));
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isClassifying = false;
+        });
+      }
+    }
+  }
+
+  final ImagePicker _imagePicker = ImagePicker();
 
   Future<void> _pickImage(ImageSource source) async {
     final XFile? image = await _imagePicker.pickImage(
@@ -31,32 +76,16 @@ class _ScanningScreenState extends State<ScanningScreen> {
     });
   }
 
-  void _classifyWaste() {
-    if (_selectedImage == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please capture or select an image first.'),
-        ),
-      );
-      return;
-    }
-
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => ResultScreen(
-          imageFile: File(_selectedImage!.path),
-        ),
-      ),
-    );
+  @override
+  void dispose() {
+    _classifier.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Scan Waste'),
-      ),
+      appBar: AppBar(title: const Text('Scan Waste')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -67,34 +96,27 @@ class _ScanningScreenState extends State<ScanningScreen> {
               decoration: BoxDecoration(
                 color: Colors.green.shade50,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: Colors.green.shade200,
-                  width: 2,
-                ),
+                border: Border.all(color: Colors.green.shade200, width: 2),
               ),
               child: _selectedImage == null
                   ? const Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.image_search,
-                    size: 90,
-                    color: Colors.green,
-                  ),
-                  SizedBox(height: 12),
-                  Text(
-                    'No waste image selected',
-                    style: TextStyle(fontSize: 17),
-                  ),
-                ],
-              )
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.image_search, size: 90, color: Colors.green),
+                        SizedBox(height: 12),
+                        Text(
+                          'No waste image selected',
+                          style: TextStyle(fontSize: 17),
+                        ),
+                      ],
+                    )
                   : ClipRRect(
-                borderRadius: BorderRadius.circular(18),
-                child: Image.file(
-                  File(_selectedImage!.path),
-                  fit: BoxFit.cover,
-                ),
-              ),
+                      borderRadius: BorderRadius.circular(18),
+                      child: Image.file(
+                        File(_selectedImage!.path),
+                        fit: BoxFit.cover,
+                      ),
+                    ),
             ),
 
             const SizedBox(height: 25),
@@ -125,11 +147,10 @@ class _ScanningScreenState extends State<ScanningScreen> {
               width: double.infinity,
               height: 52,
               child: ElevatedButton.icon(
-                onPressed: _classifyWaste,
+                onPressed: _isClassifying ? null : _classifyWaste,
                 icon: const Icon(Icons.auto_awesome),
-                label: const Text(
-                  'Classify Waste',
-                  style: TextStyle(fontSize: 16),
+                label: Text(
+                  _isClassifying ? 'Classifying...' : 'Classify Waste',
                 ),
               ),
             ),
