@@ -1,0 +1,27 @@
+name: ML Pipeline Check
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "ml/**"
+      - ".github/workflows/ml_check.yml"
+  pull_request:
+    branches: [ main ]
+    paths:
+      - "ml/**"
+
+jobs:
+  syntax-and-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Python syntax
+        run: python -m py_compile ml/train_efficientnetv2b0.py ml/evaluate_tflite.py
+      - name: Validate JSON artifacts
+        run: |
+          python -m json.tool ml/eval_report_test.json > /dev/null
+          python -m json.tool ml/model_metadata.json > /dev/null
