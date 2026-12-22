@@ -1,0 +1,4 @@
+# Core dependencies for training, export, and TFLite evaluation
+tensorflow==2.22.1
+numpy>=1.26
+pillow>=10.0
