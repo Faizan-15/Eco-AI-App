@@ -1,0 +1,602 @@
+{
+  "split": "test",
+  "classes": [
+    "glass",
+    "metal",
+    "organic",
+    "paper",
+    "plastic",
+    "other"
+  ],
+  "models": {
+    "fp32": {
+      "size_mb": 22.41,
+      "samples": 4261,
+      "errors": 446,
+      "accuracy_pct": 89.53,
+      "macro_f1": 0.8907,
+      "weighted_f1": 0.8958,
+      "mean_confidence_pct": 84.13,
+      "avg_ms_per_image": 33.59,
+      "confusion_matrix": [
+        [
+          524,
+          18,
+          8,
+          3,
+          30,
+          6
+        ],
+        [
+          9,
+          423,
+          4,
+          4,
+          14,
+          3
+        ],
+        [
+          5,
+          6,
+          423,
+          14,
+          8,
+          7
+        ],
+        [
+          7,
+          17,
+          8,
+          842,
+          7,
+          30
+        ],
+        [
+          33,
+          46,
+          14,
+          21,
+          687,
+          17
+        ],
+        [
+          5,
+          31,
+          25,
+          18,
+          28,
+          916
+        ]
+      ],
+      "per_class": [
+        {
+          "class": "glass",
+          "precision": 0.8988,
+          "recall": 0.8896,
+          "f1": 0.8942,
+          "support": 589
+        },
+        {
+          "class": "metal",
+          "precision": 0.7819,
+          "recall": 0.9256,
+          "f1": 0.8477,
+          "support": 457
+        },
+        {
+          "class": "organic",
+          "precision": 0.8776,
+          "recall": 0.9136,
+          "f1": 0.8952,
+          "support": 463
+        },
+        {
+          "class": "paper",
+          "precision": 0.9335,
+          "recall": 0.9243,
+          "f1": 0.9288,
+          "support": 911
+        },
+        {
+          "class": "plastic",
+          "precision": 0.8876,
+          "recall": 0.8399,
+          "f1": 0.8631,
+          "support": 818
+        },
+        {
+          "class": "other",
+          "precision": 0.9356,
+          "recall": 0.8954,
+          "f1": 0.9151,
+          "support": 1023
+        }
+      ],
+      "threshold_sweep": [
+        {
+          "threshold": 0.4,
+          "coverage_pct": 98.17,
+          "accepted_acc_pct": 90.53,
+          "rejected_pct": 1.83,
+          "errors_caught_pct": 11.21,
+          "accepted_count": 4183
+        },
+        {
+          "threshold": 0.5,
+          "coverage_pct": 93.5,
+          "accepted_acc_pct": 92.52,
+          "rejected_pct": 6.5,
+          "errors_caught_pct": 33.18,
+          "accepted_count": 3984
+        },
+        {
+          "threshold": 0.6,
+          "coverage_pct": 87.21,
+          "accepted_acc_pct": 94.81,
+          "rejected_pct": 12.79,
+          "errors_caught_pct": 56.73,
+          "accepted_count": 3716
+        },
+        {
+          "threshold": 0.65,
+          "coverage_pct": 83.64,
+          "accepted_acc_pct": 95.68,
+          "rejected_pct": 16.36,
+          "errors_caught_pct": 65.47,
+          "accepted_count": 3564
+        },
+        {
+          "threshold": 0.7,
+          "coverage_pct": 79.35,
+          "accepted_acc_pct": 96.63,
+          "rejected_pct": 20.65,
+          "errors_caught_pct": 74.44,
+          "accepted_count": 3381
+        },
+        {
+          "threshold": 0.75,
+          "coverage_pct": 75.1,
+          "accepted_acc_pct": 97.25,
+          "rejected_pct": 24.9,
+          "errors_caught_pct": 80.27,
+          "accepted_count": 3200
+        },
+        {
+          "threshold": 0.8,
+          "coverage_pct": 70.43,
+          "accepted_acc_pct": 98.0,
+          "rejected_pct": 29.57,
+          "errors_caught_pct": 86.55,
+          "accepted_count": 3001
+        },
+        {
+          "threshold": 0.85,
+          "coverage_pct": 64.16,
+          "accepted_acc_pct": 98.83,
+          "rejected_pct": 35.84,
+          "errors_caught_pct": 92.83,
+          "accepted_count": 2734
+        },
+        {
+          "threshold": 0.9,
+          "coverage_pct": 55.27,
+          "accepted_acc_pct": 99.19,
+          "rejected_pct": 44.73,
+          "errors_caught_pct": 95.74,
+          "accepted_count": 2355
+        }
+      ],
+      "top_confused_pairs": [
+        {
+          "count": 46,
+          "true": "plastic",
+          "pred": "metal"
+        },
+        {
+          "count": 33,
+          "true": "plastic",
+          "pred": "glass"
+        },
+        {
+          "count": 31,
+          "true": "other",
+          "pred": "metal"
+        },
+        {
+          "count": 30,
+          "true": "paper",
+          "pred": "other"
+        },
+        {
+          "count": 30,
+          "true": "glass",
+          "pred": "plastic"
+        },
+        {
+          "count": 28,
+          "true": "other",
+          "pred": "plastic"
+        },
+        {
+          "count": 25,
+          "true": "other",
+          "pred": "organic"
+        },
+        {
+          "count": 21,
+          "true": "plastic",
+          "pred": "paper"
+        },
+        {
+          "count": 18,
+          "true": "other",
+          "pred": "paper"
+        },
+        {
+          "count": 18,
+          "true": "glass",
+          "pred": "metal"
+        }
+      ],
+      "high_conf_errors": [
+        {
+          "path": "metal/alistairking_005348.jpg",
+          "true": "metal",
+          "pred": "organic",
+          "conf": 0.9863
+        },
+        {
+          "path": "plastic/alistairking_010326.jpg",
+          "true": "plastic",
+          "pred": "metal",
+          "conf": 0.9836
+        },
+        {
+          "path": "paper/realwaste_000043.jpg",
+          "true": "paper",
+          "pred": "other",
+          "conf": 0.9699
+        },
+        {
+          "path": "plastic/sumn2u_026315.jpg",
+          "true": "plastic",
+          "pred": "glass",
+          "conf": 0.9665
+        },
+        {
+          "path": "glass/sumn2u_024232.jpg",
+          "true": "glass",
+          "pred": "metal",
+          "conf": 0.9635
+        },
+        {
+          "path": "other/realwaste_002931.jpg",
+          "true": "other",
+          "pred": "organic",
+          "conf": 0.9571
+        },
+        {
+          "path": "plastic/realwaste_000637.jpg",
+          "true": "plastic",
+          "pred": "metal",
+          "conf": 0.9562
+        },
+        {
+          "path": "plastic/sumn2u_026195.jpg",
+          "true": "plastic",
+          "pred": "glass",
+          "conf": 0.9493
+        },
+        {
+          "path": "paper/ecosort_018686.jpg",
+          "true": "paper",
+          "pred": "other",
+          "conf": 0.9385
+        },
+        {
+          "path": "plastic/alistairking_011195.jpg",
+          "true": "plastic",
+          "pred": "other",
+          "conf": 0.9384
+        }
+      ]
+    },
+    "fp16": {
+      "size_mb": 11.34,
+      "samples": 4261,
+      "errors": 447,
+      "accuracy_pct": 89.51,
+      "macro_f1": 0.8904,
+      "weighted_f1": 0.8955,
+      "mean_confidence_pct": 84.12,
+      "avg_ms_per_image": 33.98,
+      "confusion_matrix": [
+        [
+          524,
+          18,
+          8,
+          3,
+          30,
+          6
+        ],
+        [
+          9,
+          423,
+          4,
+          4,
+          14,
+          3
+        ],
+        [
+          5,
+          6,
+          423,
+          14,
+          8,
+          7
+        ],
+        [
+          7,
+          17,
+          8,
+          842,
+          7,
+          30
+        ],
+        [
+          33,
+          46,
+          14,
+          21,
+          687,
+          17
+        ],
+        [
+          6,
+          31,
+          25,
+          18,
+          28,
+          915
+        ]
+      ],
+      "per_class": [
+        {
+          "class": "glass",
+          "precision": 0.8973,
+          "recall": 0.8896,
+          "f1": 0.8934,
+          "support": 589
+        },
+        {
+          "class": "metal",
+          "precision": 0.7819,
+          "recall": 0.9256,
+          "f1": 0.8477,
+          "support": 457
+        },
+        {
+          "class": "organic",
+          "precision": 0.8776,
+          "recall": 0.9136,
+          "f1": 0.8952,
+          "support": 463
+        },
+        {
+          "class": "paper",
+          "precision": 0.9335,
+          "recall": 0.9243,
+          "f1": 0.9288,
+          "support": 911
+        },
+        {
+          "class": "plastic",
+          "precision": 0.8876,
+          "recall": 0.8399,
+          "f1": 0.8631,
+          "support": 818
+        },
+        {
+          "class": "other",
+          "precision": 0.9356,
+          "recall": 0.8944,
+          "f1": 0.9145,
+          "support": 1023
+        }
+      ],
+      "threshold_sweep": [
+        {
+          "threshold": 0.4,
+          "coverage_pct": 98.15,
+          "accepted_acc_pct": 90.53,
+          "rejected_pct": 1.85,
+          "errors_caught_pct": 11.41,
+          "accepted_count": 4182
+        },
+        {
+          "threshold": 0.5,
+          "coverage_pct": 93.43,
+          "accepted_acc_pct": 92.54,
+          "rejected_pct": 6.57,
+          "errors_caught_pct": 33.56,
+          "accepted_count": 3981
+        },
+        {
+          "threshold": 0.6,
+          "coverage_pct": 87.16,
+          "accepted_acc_pct": 94.8,
+          "rejected_pct": 12.84,
+          "errors_caught_pct": 56.82,
+          "accepted_count": 3714
+        },
+        {
+          "threshold": 0.65,
+          "coverage_pct": 83.69,
+          "accepted_acc_pct": 95.65,
+          "rejected_pct": 16.31,
+          "errors_caught_pct": 65.32,
+          "accepted_count": 3566
+        },
+        {
+          "threshold": 0.7,
+          "coverage_pct": 79.35,
+          "accepted_acc_pct": 96.6,
+          "rejected_pct": 20.65,
+          "errors_caught_pct": 74.27,
+          "accepted_count": 3381
+        },
+        {
+          "threshold": 0.75,
+          "coverage_pct": 75.1,
+          "accepted_acc_pct": 97.28,
+          "rejected_pct": 24.9,
+          "errors_caught_pct": 80.54,
+          "accepted_count": 3200
+        },
+        {
+          "threshold": 0.8,
+          "coverage_pct": 70.38,
+          "accepted_acc_pct": 98.03,
+          "rejected_pct": 29.62,
+          "errors_caught_pct": 86.8,
+          "accepted_count": 2999
+        },
+        {
+          "threshold": 0.85,
+          "coverage_pct": 64.21,
+          "accepted_acc_pct": 98.83,
+          "rejected_pct": 35.79,
+          "errors_caught_pct": 92.84,
+          "accepted_count": 2736
+        },
+        {
+          "threshold": 0.9,
+          "coverage_pct": 55.29,
+          "accepted_acc_pct": 99.19,
+          "rejected_pct": 44.71,
+          "errors_caught_pct": 95.75,
+          "accepted_count": 2356
+        }
+      ],
+      "top_confused_pairs": [
+        {
+          "count": 46,
+          "true": "plastic",
+          "pred": "metal"
+        },
+        {
+          "count": 33,
+          "true": "plastic",
+          "pred": "glass"
+        },
+        {
+          "count": 31,
+          "true": "other",
+          "pred": "metal"
+        },
+        {
+          "count": 30,
+          "true": "paper",
+          "pred": "other"
+        },
+        {
+          "count": 30,
+          "true": "glass",
+          "pred": "plastic"
+        },
+        {
+          "count": 28,
+          "true": "other",
+          "pred": "plastic"
+        },
+        {
+          "count": 25,
+          "true": "other",
+          "pred": "organic"
+        },
+        {
+          "count": 21,
+          "true": "plastic",
+          "pred": "paper"
+        },
+        {
+          "count": 18,
+          "true": "other",
+          "pred": "paper"
+        },
+        {
+          "count": 18,
+          "true": "glass",
+          "pred": "metal"
+        }
+      ],
+      "high_conf_errors": [
+        {
+          "path": "metal/alistairking_005348.jpg",
+          "true": "metal",
+          "pred": "organic",
+          "conf": 0.9864
+        },
+        {
+          "path": "plastic/alistairking_010326.jpg",
+          "true": "plastic",
+          "pred": "metal",
+          "conf": 0.9835
+        },
+        {
+          "path": "paper/realwaste_000043.jpg",
+          "true": "paper",
+          "pred": "other",
+          "conf": 0.9697
+        },
+        {
+          "path": "plastic/sumn2u_026315.jpg",
+          "true": "plastic",
+          "pred": "glass",
+          "conf": 0.9667
+        },
+        {
+          "path": "glass/sumn2u_024232.jpg",
+          "true": "glass",
+          "pred": "metal",
+          "conf": 0.9634
+        },
+        {
+          "path": "other/realwaste_002931.jpg",
+          "true": "other",
+          "pred": "organic",
+          "conf": 0.9568
+        },
+        {
+          "path": "plastic/realwaste_000637.jpg",
+          "true": "plastic",
+          "pred": "metal",
+          "conf": 0.9562
+        },
+        {
+          "path": "plastic/sumn2u_026195.jpg",
+          "true": "plastic",
+          "pred": "glass",
+          "conf": 0.9494
+        },
+        {
+          "path": "paper/ecosort_018686.jpg",
+          "true": "paper",
+          "pred": "other",
+          "conf": 0.9384
+        },
+        {
+          "path": "plastic/alistairking_011195.jpg",
+          "true": "plastic",
+          "pred": "other",
+          "conf": 0.9384
+        }
+      ]
+    }
+  },
+  "fp32_vs_fp16": {
+    "top1_agreement_pct": 99.9765,
+    "max_abs_prob_diff": 0.004778,
+    "mean_abs_prob_diff": 0.000145
+  }
+}
