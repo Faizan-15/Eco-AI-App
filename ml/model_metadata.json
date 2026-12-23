@@ -1,0 +1,35 @@
+{
+  "model_name": "ecosort_efficientnetv2b0_fp16",
+  "app_asset_path": "ecosortai/assets/models/ecosort_model.tflite",
+  "labels_asset_path": "ecosortai/assets/models/labels.txt",
+  "architecture": "EfficientNetV2B0",
+  "quantization": "fp16",
+  "size_mb": 11.34,
+  "input": {
+    "shape": [1, 224, 224, 3],
+    "dtype": "float32",
+    "color_order": "RGB",
+    "range": [0, 255],
+    "preprocessing": "exif_transpose -> center_square_crop -> bilinear_resize"
+  },
+  "output": {
+    "shape": [1, 6],
+    "dtype": "float32",
+    "activation": "softmax"
+  },
+  "classes": ["glass", "metal", "organic", "paper", "plastic", "other"],
+  "test_metrics": {
+    "samples": 4261,
+    "errors": 447,
+    "accuracy_pct": 89.51,
+    "macro_f1": 0.8904,
+    "weighted_f1": 0.8955,
+    "mean_confidence_pct": 84.12,
+    "fp32_top1_agreement_pct": 99.98
+  },
+  "confidence_policy": {
+    "high_min": 0.70,
+    "medium_min": 0.50,
+    "glass_disambiguation_threshold": 0.92
+  }
+}
