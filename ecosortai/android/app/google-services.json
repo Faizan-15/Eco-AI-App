@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "180880778420",
+    "project_id": "ecosortai-c76a0",
+    "storage_bucket": "ecosortai-c76a0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:180880778420:android:e5cf56507eeec3b0cd23e1",
+        "android_client_info": {
+          "package_name": "com.example.ecosortai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTz0GINo_9a5NQbaaIChWG0IvFAZ6yiqU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
