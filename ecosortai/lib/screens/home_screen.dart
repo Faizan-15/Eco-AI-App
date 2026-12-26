@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../app_routes.dart';
+import '../services/auth_service.dart';
 import '../services/history_service.dart';
 import '../utils/waste_info.dart';
 import 'about_screen.dart';
@@ -22,6 +24,14 @@ class _HomeScreenState extends State<HomeScreen> {
     _loadStats();
   }
 
+  String get _firstName {
+    try {
+      return AuthService.displayFirstName(AuthService.instance.currentUser);
+    } catch (_) {
+      return 'there';
+    }
+  }
+
   Future<void> _loadStats() async {
     try {
       final count = await HistoryService.instance.getScanCount();
@@ -38,6 +48,48 @@ class _HomeScreenState extends State<HomeScreen> {
       MaterialPageRoute(builder: (_) => screen),
     );
     _loadStats();
+  }
+
+  Future<void> _confirmLogout() async {
+    final shouldLogout = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Sign out?'),
+        content: const Text(
+          'Your saved scans stay on this device. Sign in again anytime.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(0, 40),
+            ),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Sign out'),
+          ),
+        ],
+      ),
+    );
+    if (shouldLogout != true) return;
+
+    try {
+      await AuthService.instance.logout();
+      if (!mounted) return;
+      Navigator.of(context).pushNamedAndRemoveUntil(
+        AppRoutes.login,
+        (_) => false,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not sign out. Please try again.'),
+        ),
+      );
+    }
   }
 
   void _showCategorySheet(WasteInfo info) {
@@ -108,17 +160,33 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final firstName = _firstName;
 
     return Scaffold(
       appBar: AppBar(
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.recycling, color: cs.primary, size: 26),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(7),
+              child: Image.asset(
+                'assets/icon/app_icon.png',
+                width: 28,
+                height: 28,
+                fit: BoxFit.cover,
+              ),
+            ),
             const SizedBox(width: 8),
             const Text('EcoSort AI'),
           ],
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout_rounded),
+            tooltip: 'Sign out',
+            onPressed: _confirmLogout,
+          ),
+        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -169,7 +237,18 @@ class _HomeScreenState extends State<HomeScreen> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 14),
+                    Text(
+                      'Hi, $firstName',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.92),
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
                     const Text(
                       'Sort waste accurately\nin one quick photo',
                       style: TextStyle(
@@ -181,7 +260,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Snap an item for instant bin guidance across 6 categories—no internet required.',
+                      'Snap an item for instant bin guidance across 6 categories\u2014no internet required.',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.9),
                         fontSize: 14,
@@ -209,8 +288,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Row(
                 children: [
                   Expanded(
-                    child: _StatTile(
-                      value: '$_scanCount',
+                    child: _StatTile(value: '$_scanCount',
                       label: 'Saved Scans',
                       icon: Icons.history,
                       color: cs.primary,
